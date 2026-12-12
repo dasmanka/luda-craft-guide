@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Мастерская Люды — закрытый справочник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #142B44;
+      --card: #FAF7F0;
+      --ink: #18232E;
+      --soft: #4A5A6A;
+      --brass: #B5893D;
+      --cranberry: #962433;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 22% 18%, #1E3E61 0%, #142B44 58%, #0E1F33 100%);
+      color: var(--ink);
+    }
+    .gate-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .book-cover {
+      width: 100%;
+      max-width: 470px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 26px 70px rgba(5, 13, 24, 0.55);
+    }
+    .book-frame {
+      border: 1.5px solid var(--brass);
+      border-radius: 9px;
+      padding: 36px 32px 32px;
+      text-align: center;
+    }
+    .crest {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #142B44;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--brass);
+    }
+    .crest svg { width: 26px; height: 26px; stroke: #EBD095; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    h1 {
+      font-family: 'Yeseva One', Georgia, serif;
+      font-weight: 400;
+      font-size: 1.95rem;
+      line-height: 1.2;
+      color: #142B44;
+      margin: 0 0 12px;
+    }
+    .gate-desc {
+      font-family: 'Literata', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--soft);
+      margin: 0 0 26px;
+    }
+    .pw-field-wrap { position: relative; margin-bottom: 14px; }
+    .pw-input {
+      width: 100%;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.16em;
+      text-align: center;
+      padding: 15px 48px 15px 18px;
+      border: 1.5px solid #C5BBA8;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--ink);
+      outline: none;
+    }
+    .pw-input:focus { border-color: #142B44; box-shadow: 0 0 0 3px rgba(181, 137, 61, 0.25); }
+    .pw-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--soft);
+      font-family: 'Golos Text', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 0.92rem;
+      color: var(--soft);
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .remember-row input { width: 18px; height: 18px; accent-color: #142B44; cursor: pointer; }
+    .open-btn {
+      width: 100%;
+      background: #142B44;
+      color: #FFFFFF;
+      border: 1.5px solid #142B44;
+      border-radius: 10px;
+      padding: 15px 20px;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .open-btn:hover { background: #1F4063; }
+    .open-btn:disabled { opacity: 0.65; cursor: wait; }
+    .gate-err {
+      min-height: 24px;
+      margin: 14px 0 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--cranberry);
+    }
+  </style>
+</head>
+<body>
+  <div id="gate-root" class="gate-wrap">
+    <div class="book-cover">
+      <div class="book-frame">
+        <div class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+        </div>
+        <h1>Мастерская Люды</h1>
+        <p class="gate-desc">
+          Личный закрытый справочник и галерея ватных игрушек. Введите пароль, чтобы открыть книгу:
+        </p>
+        <form id="unlock-form" autocomplete="off">
+          <div class="pw-field-wrap">
+            <input id="pw-input" class="pw-input" type="password" inputmode="numeric" placeholder="Введите пароль" aria-label="Пароль" required autofocus>
+            <button type="button" class="pw-toggle" id="pw-toggle">Показать</button>
+          </div>
+          <label class="remember-row">
+            <input type="checkbox" id="remember-me" checked>
+            <span>Запомнить пароль на этом устройстве</span>
+          </label>
+          <button type="submit" class="open-btn" id="open-btn">Открыть справочник</button>
+          <p class="gate-err" id="gate-err" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div id="portal-root"></div>
+  <script src="./vault.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('unlock-form');
+      const input = document.getElementById('pw-input');
+      const toggle = document.getElementById('pw-toggle');
+      const remember = document.getElementById('remember-me');
+      const btn = document.getElementById('open-btn');
+      const err = document.getElementById('gate-err');
+
+      toggle.addEventListener('click', () => {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        toggle.textContent = show ? 'Скрыть' : 'Показать';
+      });
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      async function decryptWith(password) {
+        const v = window.__LUDA_VAULT__;
+        if (!v) throw new Error('Файл данных не загрузился');
+        const cleanPw = password.replace(/\s+/g, '');
+        const enc = new TextEncoder();
+        const baseKey = await crypto.subtle.importKey('raw', enc.encode(cleanPw), 'PBKDF2', false, ['deriveKey']);
+        const aesKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64ToBytes(v.salt), iterations: v.iter, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(v.iv) },
+          aesKey,
+          b64ToBytes(v.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+
+      function mountPortal(data) {
+        document.getElementById('gate-root').remove();
+        const root = document.getElementById('portal-root');
+        root.innerHTML = data.html;
+        const s = document.createElement('script');
+        s.textContent = data.js;
+        document.body.appendChild(s);
+        if (typeof window.__INIT_LUDA_PORTAL__ === 'function') {
+          window.__INIT_LUDA_PORTAL__();
+        }
+      }
+
+      async function tryUnlock(pw, silent) {
+        btn.disabled = true;
+        btn.textContent = 'Открываем книгу...';
+        err.textContent = '';
+        try {
+          const data = await decryptWith(pw);
+          if (remember.checked) {
+            try { localStorage.setItem('luda_vault_pw', pw.replace(/\s+/g, '')); } catch (e) {}
+          }
+          mountPortal(data);
+        } catch (e) {
+          btn.disabled = false;
+          btn.textContent = 'Открыть справочник';
+          if (!silent) {
+            err.textContent = 'Пароль не подошёл. Проверьте цифры (без лишних символов) и попробуйте снова.';
+            input.select();
+          } else {
+            try { localStorage.removeItem('luda_vault_pw'); } catch (ex) {}
+          }
+        }
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        tryUnlock(input.value, false);
+      });
+
+      try {
+        const saved = localStorage.getItem('luda_vault_pw');
+        if (saved) tryUnlock(saved, true);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
